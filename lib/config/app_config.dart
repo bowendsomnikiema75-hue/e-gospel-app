@@ -66,12 +66,22 @@ class AppConfig {
 
   /// Numéro de livraison affiché en bas du Menu : permet de vérifier d'un
   /// coup d'œil quelle version est installée sur le téléphone.
-  static const String versionLabel = 'Version 4.2 · 28 nov. 2026';
+  static const String versionLabel = 'Version 4.3 · 29 nov. 2026';
 
   // ---------------------------------------------------------------------
-  // Bannières du carrousel de l'accueil (3)
+  // Bannières du carrousel de l'accueil (3, l'église en premier)
   // ---------------------------------------------------------------------
   static const List<HeroSlide> heroSlides = [
+    HeroSlide(
+      title: 'Une église',
+      accent: 'près de chez vous',
+      description: 'Découvrez les assemblées chrétiennes de votre région.',
+      ctaLabel: 'Trouver une église',
+      illustration: 'assets/images/hero_church.png',
+      url: churchesUrl,
+      urlTitle: 'Églises',
+      requiresLocation: true,
+    ),
     HeroSlide(
       title: 'Musique, prière et',
       accent: 'enseignements',
@@ -87,16 +97,6 @@ class AppConfig {
       illustration: 'assets/images/hero_music.png',
       url: musicUrl,
       urlTitle: 'Musique',
-    ),
-    HeroSlide(
-      title: 'Une église',
-      accent: 'près de chez vous',
-      description: 'Découvrez les assemblées chrétiennes de votre région.',
-      ctaLabel: 'Trouver une église',
-      illustration: 'assets/images/hero_church.png',
-      url: churchesUrl,
-      urlTitle: 'Églises',
-      requiresLocation: true,
     ),
   ];
 
@@ -202,6 +202,35 @@ class AppConfig {
   static const double radiusSmall = 12;
   static const double radiusMedium = 20;
   static const double radiusLarge = 24;
+
+  // Ombres douces et neutres, en deux couches (ambiante + portée).
+  static const List<BoxShadow> heroShadow = [
+    BoxShadow(
+        color: Color(0x61171717),
+        blurRadius: 26,
+        offset: Offset(0, 14),
+        spreadRadius: -8),
+    BoxShadow(color: Color(0x24171717), blurRadius: 8, offset: Offset(0, 3)),
+  ];
+  static const List<BoxShadow> cardShadow = [
+    BoxShadow(
+        color: Color(0x2E171717),
+        blurRadius: 22,
+        offset: Offset(0, 10),
+        spreadRadius: -8),
+    BoxShadow(color: Color(0x12171717), blurRadius: 6, offset: Offset(0, 2)),
+  ];
+  static const List<BoxShadow> tileShadow = [
+    BoxShadow(
+        color: Color(0x52171717),
+        blurRadius: 14,
+        offset: Offset(0, 8),
+        spreadRadius: -4),
+    BoxShadow(color: Color(0x1F171717), blurRadius: 4, offset: Offset(0, 2)),
+  ];
+  static const List<BoxShadow> smallShadow = [
+    BoxShadow(color: Color(0x1A171717), blurRadius: 5, offset: Offset(0, 2)),
+  ];
 
   /// Largeur maximale du contenu (tablettes).
   static const double maxContentWidth = 480;

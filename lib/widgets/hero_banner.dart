@@ -47,7 +47,13 @@ class _HeroBannerState extends State<HeroBanner> {
     final textScale = MediaQuery.textScalerOf(context).scale(1.0);
     final height = 250.0 * (textScale > 1 ? textScale : 1.0);
 
-    return ClipRRect(
+    // L'ombre est dessinée à l'extérieur du ClipRRect (sinon elle serait coupée).
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppConfig.radiusLarge),
+        boxShadow: AppConfig.heroShadow,
+      ),
+      child: ClipRRect(
       borderRadius: BorderRadius.circular(AppConfig.radiusLarge),
       child: SizedBox(
         height: height,
@@ -85,6 +91,7 @@ class _HeroBannerState extends State<HeroBanner> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

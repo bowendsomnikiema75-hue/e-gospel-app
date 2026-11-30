@@ -107,115 +107,100 @@ class DailyVerseCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.fromLTRB(20, 16, 12, 6),
       decoration: BoxDecoration(
         color: AppConfig.colorVerseBg,
         borderRadius: BorderRadius.circular(AppConfig.radiusLarge),
+        boxShadow: AppConfig.cardShadow,
       ),
-      child: Stack(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Petite Bible illustrée, en filigrane dans le coin
-          Positioned(
-            right: -14,
-            bottom: -18,
-            child: Opacity(
-              opacity: 0.22,
-              child: Image.asset('assets/images/verse_bible.png', width: 124),
-            ),
-          ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 12, 6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+            padding: const EdgeInsets.only(right: 8),
+            child: Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Row(
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppConfig.colorOrange,
+                    borderRadius:
+                        BorderRadius.circular(AppConfig.radiusMedium),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: AppConfig.colorOrange,
-                          borderRadius:
-                              BorderRadius.circular(AppConfig.radiusMedium),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.menu_book_rounded,
-                                size: 13, color: AppConfig.colorWhite),
-                            SizedBox(width: 5),
-                            Text(
-                              'VERSET DU JOUR',
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.8,
-                                color: AppConfig.colorWhite,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: Text(
-                            date,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppConfig.colorTextMuted,
-                            ),
-                          ),
+                      Icon(Icons.menu_book_rounded,
+                          size: 13, color: AppConfig.colorWhite),
+                      SizedBox(width: 5),
+                      Text(
+                        'VERSET DU JOUR',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.8,
+                          color: AppConfig.colorWhite,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Text(
-                    verse.text,
-                    style: const TextStyle(
-                      fontSize: 16.5,
-                      height: 1.4,
-                      fontWeight: FontWeight.w600,
-                      color: AppConfig.colorBlack,
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      date,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppConfig.colorTextMuted,
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        verse.reference,
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppConfig.colorTextMuted,
-                        ),
-                      ),
-                    ),
-                    _IconAction(
-                      icon: Icons.content_copy_rounded,
-                      tooltip: 'Copier le verset',
-                      onTap: () => _copy(context, verse),
-                    ),
-                    _IconAction(
-                      icon: Icons.share_outlined,
-                      tooltip: 'Partager sur WhatsApp',
-                      onTap: () => _shareWhatsApp(context, verse),
-                    ),
-                  ],
-                ),
               ],
             ),
+          ),
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(
+              verse.text,
+              style: const TextStyle(
+                fontSize: 16.5,
+                height: 1.4,
+                fontWeight: FontWeight.w600,
+                color: AppConfig.colorBlack,
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  verse.reference,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppConfig.colorTextMuted,
+                  ),
+                ),
+              ),
+              _IconAction(
+                icon: Icons.content_copy_rounded,
+                tooltip: 'Copier le verset',
+                onTap: () => _copy(context, verse),
+              ),
+              _IconAction(
+                icon: Icons.share_outlined,
+                tooltip: 'Partager sur WhatsApp',
+                onTap: () => _shareWhatsApp(context, verse),
+              ),
+            ],
           ),
         ],
       ),
@@ -253,6 +238,7 @@ class _IconAction extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppConfig.colorWhite,
                 borderRadius: BorderRadius.circular(AppConfig.radiusSmall),
+                boxShadow: AppConfig.smallShadow,
               ),
               child: Icon(icon, size: 17, color: AppConfig.colorBlack),
             ),

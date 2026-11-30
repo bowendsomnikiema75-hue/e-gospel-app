@@ -62,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen>
                   children: [
                     _buildHeader(),
                     HeroBanner(onDiscover: widget.onSeeAllPressed),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                     const DailyVerseCard(),
                     const SizedBox(height: 24),
                     Row(
@@ -95,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen>
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -105,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen>
                         crossAxisCount: 4,
                         crossAxisSpacing: 12,
                         mainAxisSpacing: 12,
-                        mainAxisExtent: 104,
+                        mainAxisExtent: 106,
                       ),
                       itemBuilder: (context, index) => IconGridItem(
                         category: AppConfig.featuredCategories[index],

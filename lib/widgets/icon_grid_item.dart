@@ -46,6 +46,7 @@ class _IconGridItemState extends State<IconGridItem> {
                     decoration: BoxDecoration(
                       color: AppConfig.colorBlack,
                       borderRadius: BorderRadius.circular(20),
+                      boxShadow: AppConfig.tileShadow,
                     ),
                     child: Icon(
                       widget.category.icon,
@@ -54,7 +55,7 @@ class _IconGridItemState extends State<IconGridItem> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   widget.category.title,
                   textAlign: TextAlign.center,
